@@ -1,0 +1,121 @@
+/* ============================================================
+   Scroll-progress "car up the road" rail.
+   A top-down car drives up a dashed road as you scroll; a
+   checkered flag raises at the finish line when you reach the
+   bottom of the page. Collapses to a top bar on mobile.
+   ============================================================ */
+.road-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* road markings, centered on the rail */
+.road-line,
+.road-traveled {
+  position: absolute;
+  left: 84px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+/* dashed center line of the road */
+.road-line {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--border) 0,
+    var(--border) 7px,
+    transparent 7px,
+    transparent 14px
+  );
+  opacity: 0.7;
+}
+
+/* distance travelled */
+.road-traveled {
+  background: linear-gradient(to bottom, var(--car), #a8452f);
+  opacity: 0.35;
+}
+
+/* ---- checkered finish line across the road ---- */
+.finish {
+  position: absolute;
+  left: 84px;
+  transform: translate(-40px, -10px);
+}
+
+/* ---- the car ---- */
+.car {
+  position: absolute;
+  left: 84px;
+  transform: translate(-15px, -23px);
+  will-change: top;
+}
+
+/* gentle idle vibration while driving (applied to inner svg so it
+   doesn't fight the positioning transform on .car) */
+.car svg {
+  animation: car-idle 0.32s ease-in-out infinite;
+}
+
+@keyframes car-idle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  50% { transform: translateX(0.6px) rotate(0.5deg); }
+}
+
+/* ---- mobile top progress bar ---- */
+.road-topbar {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.road-topbar-fill {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(to right, var(--car), #a8452f);
+  transition: width 0.1s linear;
+}
+
+.road-topbar-car {
+  position: absolute;
+  right: -6px;
+  top: -11px;
+  font-size: 14px;
+}
+
+/* mobile finish line marker (checkerboard, no flag) */
+.road-topbar-finish {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 8px;
+  height: 7px;
+  background:
+    repeating-conic-gradient(var(--text) 0% 25%, var(--bg) 0% 50%) 0 0 /
+    3.5px 3.5px;
+}
+
+@media (max-width: 900px) {
+  .road-rail {
+    display: none;
+  }
+  .road-topbar {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car svg {
+    animation: none;
+  }
+}
