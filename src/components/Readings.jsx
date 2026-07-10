@@ -11,18 +11,25 @@ export default function Readings() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
       >
-        <span className="readings-label">Readings</span>
+        <span className="readings-label">Current Readings</span>
         <span className="readings-hint">{open ? 'hide' : 'show'}</span>
         <span className="readings-chevron">▾</span>
       </button>
 
       <div className={`readings-drawer${open ? ' open' : ''}`}>
         <div className="readings-drawer-inner">
-          <ul className="readings-bullets">
-            {readings.map((line, i) => (
-              <li key={i}>{line}</li>
+          <div className="readings-topics">
+            {readings.map((topic, i) => (
+              <div className="reading-topic" key={i}>
+                <span className="reading-topic-label">{topic.topic}</span>
+                <ul className="readings-bullets">
+                  {topic.items.map((line, j) => (
+                    <li key={j}>{line}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
     </section>

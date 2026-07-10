@@ -1,6 +1,6 @@
 import { projects } from '../data/projects.js'
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   const isLink = project.href && !project.href.startsWith('[')
   const Tag = isLink ? 'a' : 'div'
   const linkProps = isLink
@@ -9,32 +9,24 @@ function ProjectCard({ project, index }) {
 
   return (
     <Tag className="card" {...linkProps}>
-      <div className="card-media">
-        {project.image ? (
-          <img className="card-img" src={project.image} alt={project.title} />
-        ) : (
-          <div className="card-placeholder">
-            <span className="card-placeholder-index">
-              {String(index + 1).padStart(2, '0')}
-            </span>
-          </div>
-        )}
-      </div>
       <div className="card-info">
-        <div className="card-info-top">
+        <div className="card-head">
           <h3 className="card-title">{project.title}</h3>
           <span className="card-year">{project.year}</span>
         </div>
-        <p className="card-tagline">{project.tagline}</p>
-        {project.tags?.length > 0 && (
-          <div className="card-tags">
-            {project.tags.map((t, i) => (
-              <span key={i} className="card-tag">
-                {t}
-              </span>
-            ))}
-          </div>
-        )}
+        <p className="card-blurb">{project.blurb}</p>
+        <div className="card-footer">
+          {project.tags?.length > 0 && (
+            <div className="card-tags">
+              {project.tags.map((t, i) => (
+                <span key={i} className="card-tag">
+                  {t}
+                </span>
+              ))}
+            </div>
+          )}
+          {isLink && <span className="card-cta">View →</span>}
+        </div>
       </div>
     </Tag>
   )

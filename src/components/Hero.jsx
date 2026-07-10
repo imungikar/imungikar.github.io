@@ -42,7 +42,14 @@ function InfoBox({ box }) {
         )}
       </div>
       <div className="value-row">
-        {box.logo && <img className="logo" src={box.logo} alt="" />}
+        {box.logo && (
+          <img
+            className="logo"
+            src={box.logo}
+            alt=""
+            style={box.logoSize ? { width: box.logoSize, height: box.logoSize } : undefined}
+          />
+        )}
         <div className="value-stack">
           <span className="value">{box.value}</span>
           {box.subValue && <span className="sub-value">{box.subValue}</span>}

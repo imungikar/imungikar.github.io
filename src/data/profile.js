@@ -1,6 +1,6 @@
 export const profile = {
   name: 'Ishan Mungikar',
-  //highlight: 'Ishan', 
+  highlight: 'Ishan', 
   role: 'Computer Engineering and Statistics @ UPenn', 
 
   descriptor:
@@ -12,25 +12,26 @@ export const profile = {
   socials: [
     { label: 'GitHub', href: 'https://github.com/imungikar', icon: 'github' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/ishan-mungikar', icon: 'linkedin' },
-    { label: 'Resume', href: '/[RESUME].pdf', icon: 'resume' },
+    // { label: 'Resume', href: '/Ishan_Mungikar_Resume.pdf', icon: 'resume' }, // hidden for now
   ],
 
   infoBoxes: [
     {
       label: 'Present',
       live: true,
-      badge: '[YEAR]',
+      badge: '2026',
       value: 'Adobe',
       subValue: 'Software Engineering, Distributed Systems',
-      logo: null, // e.g. '/logos/company.png'
+      logo: '/logos/adobe.png',
     },
     {
       label: 'Education',
       live: false,
       badge: "[’28]",
-      value: 'University of Pennsylvania, M&T Program',
-      subValue: 'BS in CompE, BS in Econ/Stats',
-      logo: null,
+      value: 'University of Pennsylvania',
+      subValue: 'BS in CompE, BS in Econ/Stats (M&T Program)',
+      logo: '/logos/penn.png',
+      logoSize: 34,
     },
   ],
 }

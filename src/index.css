@@ -401,6 +401,13 @@ p {
   gap: 12px;
 }
 
+.logo {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .value-stack {
   display: flex;
   flex-direction: column;
@@ -634,8 +641,10 @@ p {
 }
 
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
+  min-height: 200px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -643,84 +652,50 @@ p {
   overflow: hidden;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.28s var(--easing), box-shadow 0.28s var(--easing);
+  transition: transform 0.28s var(--easing), box-shadow 0.28s var(--easing),
+    border-color 0.2s;
+}
+
+/* thin accent bar across the top for polish */
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sage) 0%, transparent 70%);
 }
 
 .card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 36px rgb(var(--shadow) / 0.14);
-}
-
-.card-media {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-}
-
-.card-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s var(--easing);
-}
-
-.card:hover .card-img {
-  transform: scale(1.04);
-}
-
-.card-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, var(--surface-2) 0%, var(--surface) 100%);
-  transition: transform 0.4s var(--easing);
-}
-
-.card:hover .card-placeholder {
-  transform: scale(1.03);
-}
-
-.card-placeholder-index {
-  color: var(--placeholder-ink);
-  font-size: 96px;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  user-select: none;
+  border-color: var(--accent);
 }
 
 .card-info {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 6px;
-  padding: 16px 18px 18px;
+  gap: 12px;
+  padding: 22px 20px 18px;
 }
 
-.card-info-top {
+.card-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
+  gap: 10px;
 }
 
 .card-title {
   margin: 0;
   color: var(--text);
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.2s;
-}
-
-.card:hover .card-title {
-  color: var(--subtle);
 }
 
 .card-year {
@@ -730,23 +705,27 @@ p {
   white-space: nowrap;
 }
 
-.card-tagline {
+.card-blurb {
   margin: 0;
+  flex: 1;
   color: var(--muted);
-  font-size: 12.5px;
-  line-height: 1.55;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 6px;
 }
 
 .card-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-top: auto;
-  padding-top: 8px;
 }
 
 .card-tag {
@@ -762,6 +741,21 @@ p {
 .card:hover .card-tag {
   color: var(--text);
   border-color: var(--accent);
+}
+
+.card-cta {
+  flex-shrink: 0;
+  color: var(--accent-cool);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.card:hover .card-cta {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ============================================================
@@ -782,6 +776,61 @@ p {
 .prose a:hover {
   color: var(--text);
   text-decoration-color: color-mix(in srgb, var(--text) 30%, transparent);
+}
+
+/* ============================================================
+   Skills & languages
+   ============================================================ */
+.skills-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.skill-group-label {
+  padding-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-chip {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.skill-chip:hover {
+  color: var(--text);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 640px) {
+  .skill-group {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 }
 
 /* ============================================================
@@ -844,11 +893,28 @@ p {
   overflow: hidden;
 }
 
+.readings-topics {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.reading-topic-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .readings-bullets {
   display: flex;
   flex-direction: column;
   gap: 9px;
-  margin: 18px 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }

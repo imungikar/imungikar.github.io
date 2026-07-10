@@ -1,11 +1,11 @@
 import Hero from './components/Hero.jsx'
 import Experience from './components/Experience.jsx'
 import Projects from './components/Projects.jsx'
-import Readings from './components/Readings.jsx'
+import Skills from './components/Skills.jsx'
+// import Readings from './components/Readings.jsx' // temporarily hidden
 import ScrollClimber from './components/ScrollClimber.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
 import { useReveal } from './components/useReveal.js'
-import { profile } from './data/profile.js'
 
 function Section({ id, label, children }) {
   return (
@@ -33,8 +33,9 @@ export default function App() {
           <nav className="jump-links">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
             <a href="#about">About</a>
-            <a href="#readings">Readings</a>
+            {/* <a href="#readings">Readings</a> */}
           </nav>
 
           {/* Professional experience comes FIRST */}
@@ -42,32 +43,26 @@ export default function App() {
             <Experience />
           </Section>
 
-          <Section id="projects" label="Selected Projects">
+          <Section id="projects" label="Recent Projects">
             <Projects />
+          </Section>
+
+          <Section id="skills" label="Skills & Languages">
+            <Skills />
           </Section>
 
           <Section id="about" label="About">
             <div className="prose">
               <p>
-                [A short paragraph about you — what you like building, what
-                you're into outside of work, what you're looking for. Keep it
-                human. This is the place to show personality.]
+                [I came to Penn knowing that I wanted to work at the intersection of cutting-edge software and hardware. Recently, I've been interested in learning more about distributed systems, GPU programming, hardware-software co-design, and FPGAs.]
               </p>
               <p>
-                [Optional second paragraph — hobbies, interests, a fun fact, or
-                what you're currently learning.]
+                [Some fun stuff: I'm a huge Knicks, Giants, and Arsenal fan. I'm a big fan of hiking - my most recent adventure was to the summit of Mt. Timpanogos in Utah (11,752 ft).]
               </p>
             </div>
           </Section>
 
-          <Readings />
-
-          <footer className="footer">
-            <span>
-              © {new Date().getFullYear()} {profile.name} · Built with React +
-              Vite
-            </span>
-          </footer>
+          {/* <Readings /> */}
         </main>
       </div>
     </>

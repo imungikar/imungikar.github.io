@@ -7,4 +7,9 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/',
+  server: {
+    // Polling-based file watching — reliable hot-reload on WSL2,
+    // where native file events sometimes stop firing.
+    watch: { usePolling: true, interval: 100 },
+  },
 })
