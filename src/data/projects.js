@@ -12,7 +12,7 @@ export const projects = [
     year: '2026',
     blurb:
       'Built a full-stack, natural-language software analysis platform to correlate price movements to real-world news using a RAG pipeline with OpenAI embeddings/vector search. The app aggregated multi-source financial news via a Flask REST API and Next.js UI.',
-    tags: ['[Tag]', '[Tag]'],
+    tags: ['[LangChain]', '[TypeSceript]', '[Next.js]', '[Flask]', 'OpenAI', 'PostgreSQL'],
     href: '',
   },
   {
@@ -23,12 +23,12 @@ export const projects = [
     tags: ['[React]', '[TypeScript]', '[Node.js]', 'MySQL', 'Spark', 'Kafka'],
     href: '',
   },
-  // {
-  //   title: '[Coming Soon]',
-  //   year: '2026',
-  //   blurb:
-  //     'During my internship, I have been working on an ',
-  //   tags: ['[Tag]', '[Tag]'],
-  //   href: '',
-  // },
+  {
+    title: 'Pipelined RISC-V CPU',
+    year: '2026',
+    blurb:
+      'Implemented a 5-stage RV32IM core in SystemVerilog with static branch prediction, bypassing logic, and hazard detection, closing timing at 95 MHz. Designed a custom I/D cache with the AXI4-Lite protocol and validated the design on an FPGA.',
+    tags: ['[SystemVerilog]', '[RISC-V]', 'FPGA'],
+    href: '',
+  },
 ]
