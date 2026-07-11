@@ -15,6 +15,6 @@ export const skills = [
   },
   {
     group: 'Tools & Platforms',
-    items: ['[Git]', '[Docker]', '[AWS]', '[Linux]', '[CI/CD]', '[Prometheus]', '[Splunk]', '[Grafana]', '[Kafka]', '[Spark]'],
+    items: ['[Git]', '[Docker]', '[AWS]', '[Linux]', '[CI/CD]', '[Prometheus]', '[Splunk]', '[Grafana]', '[Kafka]', '[Spark]. [Vivado]'],
   },
 ]
